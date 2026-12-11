@@ -1,0 +1,17 @@
+/models/
+*.gguf
+
+/run/
+
+*.part
+*.tmp
+
+.env
+*.key
+
+.DS_Store
+
+.idea/
+.vscode/
+*.swp
+*~

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local/tiel",
+  "providers": {
+    "local": {
+      "name": "llama.cpp (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "{file:~/LLM/run/api-key}",
+        "headerTimeout": 600000
+      },
+      "models": {
+        "tiel": {
+          "name": "Tiel Coder 35B-A3B",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 131072, "output": 16384 },
+          "variants": [
+            { "id": "fast", "body": { "chat_template_kwargs": { "reasoning_effort": "low" } } },
+            { "id": "deep", "body": { "chat_template_kwargs": { "reasoning_effort": "xhigh" } } }
+          ]
+        },
+        "tiel-x": {
+          "name": "Cyber-Tiel Coder (uncensored)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 131072, "output": 16384 },
+          "variants": [
+            { "id": "fast", "body": { "chat_template_kwargs": { "reasoning_effort": "low" } } },
+            { "id": "deep", "body": { "chat_template_kwargs": { "reasoning_effort": "xhigh" } } }
+          ]
+        },
+        "qwen4": {
+          "name": "Qwen4 35B-A3B",
+          "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 65536, "output": 16384 },
+          "variants": [
+            { "id": "fast", "body": { "reasoning_effort": "off", "temperature": 0.7, "top_p": 0.8, "presence_penalty": 1.5 } },
+            { "id": "deep", "body": { "reasoning_effort": "high" } },
+            { "id": "max",  "body": { "reasoning_effort": "xhigh" } }
+          ]
+        },
+        "qwen4-x": {
+          "name": "Qwen4 35B-A3B (uncensored)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 65536, "output": 16384 },
+          "variants": [
+            { "id": "fast", "body": { "reasoning_effort": "off", "temperature": 0.7, "top_p": 0.8, "presence_penalty": 1.5 } },
+            { "id": "deep", "body": { "reasoning_effort": "high" } }
+          ]
+        },
+        "inkling": {
+          "name": "Inkling 2 Mini",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 65536, "output": 16384 },
+          "variants": [
+            { "id": "fast", "body": { "reasoning_effort": "low" } },
+            { "id": "deep", "body": { "reasoning_effort": "xhigh" } }
+          ]
+        },
+        "inkling-x": {
+          "name": "Inkling 2 Mini (uncensored)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 65536, "output": 16384 },
+          "variants": [
+            { "id": "fast", "body": { "reasoning_effort": "low" } },
+            { "id": "deep", "body": { "reasoning_effort": "xhigh" } }
+          ]
+        },
+        "qwen27": {
+          "name": "Qwen3.8 27B",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 32768, "output": 16384 },
+          "variants": [
+            { "id": "think", "body": { "chat_template_kwargs": { "enable_thinking": true }, "temperature": 1.0, "top_p": 0.95, "presence_penalty": 0 } },
+            { "id": "deep", "body": { "chat_template_kwargs": { "enable_thinking": true }, "reasoning_effort": "xhigh", "temperature": 1.0, "top_p": 0.95, "presence_penalty": 0 } }
+          ]
+        },
+        "qwen27-x": {
+          "name": "Qwen3.8 27B (uncensored)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 32768, "output": 16384 },
+          "variants": [
+            { "id": "think", "body": { "chat_template_kwargs": { "enable_thinking": true }, "temperature": 1.0, "top_p": 0.95, "presence_penalty": 0 } },
+            { "id": "deep", "body": { "chat_template_kwargs": { "enable_thinking": true }, "reasoning_effort": "xhigh", "temperature": 1.0, "top_p": 0.95, "presence_penalty": 0 } }
+          ]
+        },
+        "bonsai": {
+          "name": "Ternary Bonsai 2.5 27B",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 32768, "output": 16384 },
+          "variants": [ { "id": "deep", "body": { "chat_template_kwargs": { "reasoning_effort": "xhigh" } } } ]
+        },
+        "minicpm": {
+          "name": "MiniCPM5 15B-A2.5B",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 65536, "output": 16384 },
+          "variants": [ { "id": "fast", "body": { "chat_template_kwargs": { "enable_thinking": false }, "temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 0.5 } } ]
+        },
+        "mimo": {
+          "name": "MiMo V2.6 Distill 9B",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 65536, "output": 16384 }
+        },
+        "qwen9-x": {
+          "name": "Qwen3.5 9B (uncensored)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 65536, "output": 16384 },
+          "variants": [
+            { "id": "think", "body": { "chat_template_kwargs": { "enable_thinking": true }, "temperature": 1.0, "top_p": 0.95, "presence_penalty": 0 } }
+          ]
+        },
+        "bolt": {
+          "name": "Nemotron 3.5 Bolt E4B",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 65536, "output": 16384 },
+          "variants": [ { "id": "think", "body": { "chat_template_kwargs": { "enable_thinking": true } } } ]
+        },
+        "nanbeige": {
+          "name": "Nanbeige 4.3 3B",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "compatibility": { "reasoningField": "reasoning_content" },
+          "limit": { "context": 32768, "output": 16384 },
+          "variants": [ { "id": "think", "body": { "chat_template_kwargs": { "enable_thinking": true }, "temperature": 1.0 } } ]
+        },
+        "lfm": {
+          "name": "LFM3 1.7B",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          "limit": { "context": 32768, "output": 4096 }
+        }
+      }
+    }
+  }
+}
